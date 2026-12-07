@@ -20,11 +20,19 @@ DESIGNS=(
   versuch2/2d_stoppuhr/hex_to_seven.vhd
   versuch2/2d_stoppuhr/stoppuhr.vhd
   versuch2/2e_ampel/ampel.vhd
+  steckboard/versuch1_gatter_und_addierer/vhdl/xor_nand.vhd
+  steckboard/versuch1_gatter_und_addierer/vhdl/komparator_1bit.vhd
+  steckboard/versuch1_gatter_und_addierer/vhdl/pseudotetraden.vhd
+  steckboard/versuch1_gatter_und_addierer/vhdl/halbaddierer.vhd
+  steckboard/versuch1_gatter_und_addierer/vhdl/volladdierer.vhd
+  steckboard/versuch2_schaltwerke/vhdl/jk_ff.vhd
+  steckboard/versuch2_schaltwerke/vhdl/schieberegister.vhd
+  steckboard/versuch2_schaltwerke/vhdl/zaehler_g.vhd
 )
 for f in "${DESIGNS[@]}"; do ghdl -a $OPTS "$f"; done
 
 fail=0
-for tb in versuch*/*/tb_*.vhd; do
+for tb in versuch*/*/tb_*.vhd steckboard/*/vhdl/tb_*.vhd; do
   name=$(basename "$tb" .vhd)
   ghdl -a $OPTS "$tb"
   ghdl -e $OPTS "$name"

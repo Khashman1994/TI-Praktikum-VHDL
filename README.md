@@ -1,12 +1,24 @@
-# TI-Praktikum VHDL – Digitale Schaltungen auf dem FPGA
+# TI-Praktikum – Digitale Schaltungen vom Steckbrett bis zum FPGA
 
 ![Simulation](https://github.com/Khashman1994/TI-Praktikum-VHDL/actions/workflows/simulation.yml/badge.svg)
 
-Zehn VHDL-Module aus dem Praktikum **Technische Informatik** (Informatik B.Sc., FH Aachen): von einfachen Gatterschaltungen über Multiplexer und 7-Segment-Decoder bis zu getakteten Zählern und Zustandsautomaten, die eine Sortieranlage und eine Fußgängerampel steuern.
+Meine Ausarbeitungen aus dem Praktikum **Technische Informatik** (Informatik B.Sc., FH Aachen):
+
+- **Steckboard-Versuche:** Digitaltechnik von Hand auf dem Digi-Board verdrahtet. Dazu gehören Pegelmessungen, Gatter, Addierer, Latches, Flip-Flops und ein Zähler als Zustandsautomat. Jeder Versuch ist mit Schaltplänen, Zeitdiagrammen, KV-Diagrammen und zusätzlich als VHDL-Modell dokumentiert.
+- **VHDL-Versuche:** zehn Module auf dem FPGA, von Gatterschaltungen über Multiplexer und 7-Segment-Decoder bis zu getakteten Zählern und Zustandsautomaten, die eine Sortieranlage und eine Fußgängerampel steuern.
 
 Jedes Modul hat eine **selbstprüfende Testbench**. Alle Testbenches laufen bei jedem Push automatisch mit [GHDL](https://github.com/ghdl/ghdl) über GitHub Actions.
 
 ## Inhalt
+
+### Steckboard (Digi-Board 2)
+
+| Versuch | Thema | Highlights |
+| --- | --- | --- |
+| [Versuch 1](steckboard/versuch1_gatter_und_addierer/README.md) | Gatter, Pegel und Addierer | TTL-Schaltschwelle messen, XOR aus NAND (De Morgan), KV-Minimierung, Voll- aus Halbaddierern |
+| [Versuch 2](steckboard/versuch2_schaltwerke/README.md) | Schaltwerke und Automaten | RS-/D-Latch, Master-Slave-Flip-Flop, JK-Flip-Flop, Schieberegister, Zähler als Moore-Automat (Entwurf über JK-Bedingungstabelle und KV) |
+
+### VHDL auf dem FPGA
 
 | Nr. | Modul | Thema | Technik |
 | --- | --- | --- | --- |
@@ -53,6 +65,8 @@ PASS  tb_counter
 PASS  tb_sortierer
 PASS  tb_stoppuhr
 PASS  tb_ampel
+PASS  tb_steckboard_v1
+PASS  tb_steckboard_v2
 ```
 
 Die getakteten Module haben ihre Zeitkonstanten als **Generics**. Die Testbenches setzen sie klein (z. B. 1 „Sekunde“ = 10 Takte). Dadurch läuft die Simulation in Millisekunden statt in echten Sekunden, ohne dass der Code fürs Board geändert werden muss.
@@ -60,10 +74,13 @@ Die getakteten Module haben ihre Zeitkonstanten als **Generics**. Die Testbenche
 ## Ordnerstruktur
 
 ```text
-versuch1/              kombinatorische Logik
+steckboard/            Digi-Board-Versuche: Erklärung, Schaltpläne, VHDL-Modelle
+  versuch1_gatter_und_addierer/
+  versuch2_schaltwerke/
+versuch1/              VHDL: kombinatorische Logik
   1a_gatterschaltung/  versuch1a.vhd + tb_versuch1a.vhd
   ...
-versuch2/              sequenzielle Logik und Automaten
+versuch2/              VHDL: sequenzielle Logik und Automaten
   2a_taktteiler/       taktteiler.vhd + tb_taktteiler.vhd
   ...
 sim/run_all.sh         kompiliert alles und startet alle Testbenches
@@ -72,6 +89,7 @@ sim/run_all.sh         kompiliert alles und startet alle Testbenches
 
 ## Was ich dabei gelernt habe
 
+- **Von der Messung zum Modell:** Pegel und Schaltschwellen mit dem Multimeter messen, Schaltungen von Hand stecken und Fehler mit einer freien LED Signal für Signal suchen.
 - **Hardware statt Software denken:** VHDL beschreibt Schaltungen, die gleichzeitig arbeiten. Eine nebenläufige Zuweisung ist ein Stück Draht mit Gattern, ein getakteter Prozess wird zu Flip-Flops.
 - **Vom Blatt zur Hardware:** Wahrheitstabelle → DNF → KV-Minimierung → VHDL → Synthese → Pinbelegung → Test am Board.
 - **Takt und Zeit:** Zählerbreiten berechnen (z. B. 22 Bit für 2.500.000 Takte), Clock-Enable statt abgeleiteter Takte, synchrone und asynchrone Resets.
