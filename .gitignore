@@ -1,0 +1,12 @@
+# GHDL
+sim/work/
+*.o
+*.cf
+e~*
+# Quartus
+db/
+incremental_db/
+output_files/
+simulation/
+*.qws
+*.bak

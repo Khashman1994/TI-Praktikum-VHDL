@@ -1,0 +1,15 @@
+name: Simulation
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  ghdl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: GHDL installieren
+        run: sudo apt-get update && sudo apt-get install -y ghdl
+      - name: Alle Testbenches ausfuehren
+        run: ./sim/run_all.sh
